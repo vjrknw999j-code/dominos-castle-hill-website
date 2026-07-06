@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domino's Pizza Castle Hill | Order Online</title>
+<style>
+  :root{
+    --dp-blue:#006491;
+    --dp-red:#e31837;
+    --dp-dark:#0b1f2a;
+    --dp-light:#f7f7f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+  body{color:#222;line-height:1.6;background:var(--dp-light);}
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  /* Header */
+  header{background:var(--dp-blue);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;max-width:1100px;margin:0 auto;}
+  .logo{color:#fff;font-size:1.5rem;font-weight:800;letter-spacing:.5px;}
+  .logo span{color:var(--dp-red);}
+  nav ul{list-style:none;display:flex;gap:28px;}
+  nav ul li a{color:#fff;font-weight:600;transition:color .2s;}
+  nav ul li a:hover{color:var(--dp-red);}
+  .order-btn{background:var(--dp-red);color:#fff;padding:10px 22px;border-radius:30px;font-weight:700;border:none;cursor:pointer;transition:transform .15s, background .2s;}
+  .order-btn:hover{background:#c21230;transform:translateY(-2px);}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg, var(--dp-dark) 0%, var(--dp-blue) 100%);color:#fff;padding:90px 20px 100px;text-align:center;}
+  .hero h1{font-size:2.8rem;font-weight:800;margin-bottom:16px;}
+  .hero h1 span{color:var(--dp-red);}
+  .hero p{font-size:1.15rem;max-width:600px;margin:0 auto 32px;opacity:.92;}
+  .hero .cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--dp-red);color:#fff;padding:16px 36px;border-radius:30px;font-weight:700;font-size:1.05rem;display:inline-block;transition:transform .15s;}
+  .btn-primary:hover{transform:translateY(-3px);}
+  .btn-secondary{background:transparent;border:2px solid #fff;color:#fff;padding:14px 34px;border-radius:30px;font-weight:700;display:inline-block;transition:background .2s;}
+  .btn-secondary:hover{background:rgba(255,255,255,.15);}
+
+  /* Info strip */
+  .info-strip{background:#fff;padding:24px 20px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .info-strip .container{display:flex;flex-wrap:wrap;justify-content:space-around;gap:20px;text-align:center;}
+  .info-item h4{color:var(--dp-blue);font-size:.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .info-item p{font-weight:600;color:var(--dp-dark);}
+
+  section{padding:70px 20px;}
+  .section-title{text-align:center;margin-bottom:44px;}
+  .section-title h2{font-size:2.1rem;color:var(--dp-dark);font-weight:800;}
+  .section-title p{color:#666;margin-top:8px;}
+
+  /* Deals */
+  .deals{background:#fff;}
+  .deals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+  .deal-card{background:var(--dp-light);border-radius:14px;padding:28px;text-align:center;border:2px solid transparent;transition:.2s;}
+  .deal-card:hover{border-color:var(--dp-red);transform:translateY(-5px);}
+  .deal-card .price{font-size:2.2rem;font-weight:800;color:var(--dp-red);margin:12px 0;}
+  .deal-card h3{color:var(--dp-dark);font-size:1.2rem;margin-bottom:6px;}
+  .deal-card p{color:#666;font-size:.95rem;margin-bottom:18px;}
+  .deal-card a{background:var(--dp-blue);color:#fff;padding:10px 24px;border-radius:24px;font-weight:700;display:inline-block;}
+
+  /* Menu */
+  .menu{background:var(--dp-light);}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .menu-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.2s;}
+  .menu-card:hover{transform:translateY(-5px);box-shadow:0 8px 22px rgba(0,0,0,.1);}
+  .menu-card .img-placeholder{height:150px;background:linear-gradient(135deg,var(--dp-blue),var(--dp-red));display:flex;align-items:center;justify-content:center;color:#fff;font-size:2.5rem;}
+  .menu-card .body{padding:20px;}
+  .menu-card h4{color:var(--dp-dark);margin-bottom:6px;}
+  .menu-card p{color:#666;font-size:.9rem;}
+
+  /* About / Location */
+  .about{background:#fff;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .about-text h2{font-size:2rem;color:var(--dp-dark);margin-bottom:18px;font-weight:800;}
+  .about-text p{color:#555;margin-bottom:14px;}
+  .hours-table{width:100%;border-collapse:collapse;margin-top:16px;}
+  .hours-table td{padding:8px 0;border-bottom:1px solid #eee;color:#444;}
+  .hours-table td:last-child{text-align:right;font-weight:700;color:var(--dp-blue);}
+  .map-box{background:var(--dp-light);border-radius:14px;height:340px;display:flex;align-items:center;justify-content:center;color:#888;font-weight:600;border:2px dashed #ccc;text-align:center;padding:20px;}
+
+  /* Testimonials */
+  .testimonials{background:var(--dp-dark);color:#fff;}
+  .testimonials .section-title h2{color:#fff;}
+  .testimonials .section-title p{color:#ccc;}
+  .t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .t-card{background:rgba(255,255,255,.06);padding:26px;border-radius:14px;}
+  .t-card p{color:#ddd;margin-bottom:16px;font-style:italic;}
+  .t-card h5{color:var(--dp-red);}
+  .stars{color:#ffc107;margin-bottom:10px;}
+
+  /* CTA band */
+  .cta-band{background:var(--dp-red);color:#fff;text-align:center;padding:60px 20px;}
+  .cta-band h2{font-size:2rem;margin-bottom:14px;font-weight:800;}
+  .cta-band .btn-primary{background:#fff;color:var(--dp-red);}
+
+  /* Footer */
+  footer{background:var(--dp-dark);color:#ccc;padding:50px 20px 20px;}
+  .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px;margin-bottom:30px;}
+  .footer-grid h4{color:#fff;margin-bottom:14px;}
+  .footer-grid ul{list-style:none;}
+  .footer-grid ul li{margin-bottom:8px;}
+  .footer-grid ul li a:hover{color:var(--dp-red);}
+  .footer-bottom{text-align:center;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:.85rem;color:#888;}
+
+  @media(max-width:768px){
+    nav ul{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Domino's <span>Castle Hill</span></div>
+    <nav>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#deals">Deals</a></li>
+        <li><a href="#about">Location</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#order"><button class="order-btn">Order Online</button></a>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Hot Pizza. <span>Fast</span> Delivery.<br>Castle Hill's Favourite.</h1>
+  <p>Freshly made pizzas, pasta, wings and desserts — delivered to your door or ready for pickup in minutes.</p>
+  <div class="cta-group">
+    <a href="#order" class="btn-primary">Order Now</a>
+    <a href="#menu" class="btn-secondary">View Menu</a>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="container">
+    <div class="info-item">
+      <h4>Address</h4>
+      <p>259B Old Northern Road, Castle Hill NSW 2154</p>
+    </div>
+    <div class="info-item">
+      <h4>Phone</h4>
+      <p>(02) 9407 6820</p>
+    </div>
+    <div class="info-item">
+      <h4>Open Today</h4>
+      <p>11:00 AM – 10:00 PM</p>
+    </div>
+  </div>
+</div>
+
+<section class="deals" id="deals">
+  <div class="section-title">
+    <h2>Today's Best Deals</h2>
+    <p>Great value, every day of the week</p>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <h3>Value Range Pizza</h3>
+      <div class="price">$5.95</div>
+      <p>Pickup only — choose from our value range</p>
+      <a href="#order">Order Now</a>
+    </div>
+    <div class="deal-card">
+      <h3>Traditional 2-for-1</h3>
+      <div class="price">$19.95</div>
+      <p>Two traditional pizzas, delivered</p>
+      <a href="#order">Order Now</a>
+    </div>
+    <div class="deal-card">
+      <h3>Premium Feast</h3>
+      <div class="price">$12.95</div>
+      <p>Any premium pizza, pickup or delivered</p>
+      <a href="#order">Order Now</a>
+    </div>
+    <div class="deal-card">
+      <h3>Family Bundle</h3>
+      <div class="price">$34.95</div>
+      <p>2 pizzas + garlic bread + drink</p>
+      <a href="#order">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-title">
+    <h2>Our Menu</h2>
+    <p>Something for everyone</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="img-placeholder">🍕</div>
+      <div class="body"><h4>Classic Pizzas</h4><p>Margherita, Pepperoni, BBQ Meatlovers &amp; more</p></div>
+    </div>
+    <div class="menu-card">
+      <div class="img-placeholder">🍝</div>
+      <div class="body"><h4>Oven-Baked Pasta</h4><p>Chicken Carbonara, Beef Bolognese, Cheesy Vegetable</p></div>
+    </div>
+    <div class="menu-card">
+      <div class="img-placeholder">🍗</div>
+      <div class="body"><h4>Chicken &amp; Wings</h4><p>Boneless bites, hot wings, loaded fries</p></div>
+    </div>
+    <div class="menu-card">
+      <div class="img-placeholder">🍪</div>
+      <div class="body"><h4>Desserts</h4><p>Choc Lava Cake, Cinnamon Scrolls, Choc Chip Cookies</p></div>
+    </div>
+    <div class="menu-card">
+      <div class="img-placeholder">🥤</div>
+      <div class="body"><h4>Drinks</h4><p>Soft drinks, water, juice — all sizes</p></div>
+    </div>
+    <div class="menu-card">
+      <div class="img-placeholder">🥗</div>
+      <div class="body"><h4>Sides &amp; Salads</h4><p>Garlic bread, wedges, fresh garden salad</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Find Us in Castle Hill</h2>
+      <p>Located on Old Northern Road, our Castle Hill store is ready to serve you fresh, hot pizza — whether you're dining in, picking up, or getting it delivered.</p>
+      <p><strong>259B Old Northern Road, Castle Hill NSW 2154</strong><br><strong>Phone:</strong> (02) 9407 6820</p>
+      <table class="hours-table">
+        <tr><td>Monday – Thursday</td><td>11:00 AM – 10:00 PM</td></tr>
+        <tr><td>Friday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Saturday</td><td>11:00 AM – 12:00 AM</td></tr>
+        <tr><td>Sunday</td><td>11:00 AM – 10:00 PM</td></tr>
+      </table>
+    </div>
+    <div class="map-box">Map preview placeholder<br>(embed Google Maps here with the store address)</div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-title">
+    <h2>What Customers Say</h2>
+    <p>Loved by Castle Hill locals</p>
+  </div>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p>"Fastest delivery I've had in the area — pizza arrived hot and fresh every time."</p>
+      <h5>— Local Customer</h5>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p>"Great value deals and the staff are always friendly at pickup."</p>
+      <h5>— Local Customer</h5>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★☆</div>
+      <p>"My go-to for Friday night dinner. The garlic bread is unreal."</p>
+      <h5>— Local Customer</h5>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="order">
+  <h2>Hungry Right Now?</h2>
+  <p>Order online for delivery or pickup — ready in minutes.</p>
+  <br>
+  <a href="tel:0294076820" class="btn-primary">Call (02) 9407 6820</a>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Domino's Castle Hill</h4>
+        <p>Fresh pizza, fast delivery, every day of the week.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#deals">Deals</a></li>
+          <li><a href="#about">Location &amp; Hours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>259B Old Northern Road, Castle Hill NSW 2154</li>
+          <li>(02) 9407 6820</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Domino's Pizza Castle Hill — Demo site built for portfolio purposes.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
